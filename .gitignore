@@ -4,3 +4,9 @@ __pycache__/
 .env
 *.egg-info/
 .DS_Store
+python -c "
+content = open('.gitignore').read()
+content += '\nmodels/checkpoints/\ndata/processed/\ndata/raw/\n'
+open('.gitignore', 'w').write(content)
+print('gitignore updated')
+"
